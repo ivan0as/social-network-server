@@ -3,13 +3,13 @@ const path = require('path')
 const jwt = require('jsonwebtoken')
 const bcrypt = require('bcrypt')
 const { Op } = require('sequelize')
-const { User, City, University } = require('../models/models')
+const { User } = require('../models/models')
 const ApiError = require('../error/ApiError')
 const status = require('../middleware/statusMiddleware')
 
-const generateJwt = (id, login, name, age, cityId, universityId, img) => {
+const generateJwt = (id, login, name, age, city, university, img) => {
     return jwt.sign(
-        {id, login, name, age, cityId, universityId, img}, 
+        {id, login, name, age, city, university, img}, 
         process.env.SECRET_KEY,
         {expiresIn:'24h'}
     )
@@ -26,7 +26,7 @@ class UserController {
 
     async registration(req, res, next) {
         try {
-            const {login, password, name, age, cityId, universityId} = req.body
+            const {login, password, name, age, city, university} = req.body
             const {img} = req.files
 
             const candidate = await User.findOne({where: {login}})
@@ -38,8 +38,8 @@ class UserController {
             img.mv(path.resolve(__dirname, '..', 'static', fileName))
             
             const hashPassword = await bcrypt.hash(password, 5)
-            const user = await User.create({ login, password: hashPassword, name, age, cityId, universityId, img: fileName })
-            const token = generateJwt(user.id, user.login, user.name, user.name, user.age, user.cityId, user.universityId, user.img)
+            const user = await User.create({ login, password: hashPassword, name, age, city, university, img: fileName })
+            const token = generateJwt(user.id, user.login, user.name, user.name, user.age, user.city, user.university, user.img)
             const userData = tokenUser(token, user)
             const response = status(userData)
             return res.json(response)
@@ -71,7 +71,7 @@ class UserController {
 
     async check(req, res, next) {
         try {
-            const token = generateJwt(req.user.id, req.user.login, req.user.name, req.user.name, req.user.age, req.user.cityId, req.user.universityId, req.user.img)
+            const token = generateJwt(req.user.id, req.user.login, req.user.name, req.user.name, req.user.age, req.user.university, req.user.city, req.user.img)
             const user = await User.findOne({
                 where: {id: req.user.id}
             })
@@ -98,14 +98,14 @@ class UserController {
 
             if (arrAdditionalVariables) {
                 user = await User.findAndCountAll({
-                    include: [
-                        {
-                            model: City
-                        },
-                        {
-                            model: University
-                        },
-                    ],
+                    // include: [
+                    //     {
+                    //         model: City
+                    //     },
+                    //     {
+                    //         model: University
+                    //     },
+                    // ],
                     where:arrAdditionalVariables
                 })
             }
@@ -121,14 +121,6 @@ class UserController {
         try {
             const { id } = req.params
             const user = await User.findOne({
-                include: [
-                    {
-                        model: City
-                    },
-                    {
-                        model: University
-                    },
-                ],
                 where: {id}
             })
             const response = status(user)

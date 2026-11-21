@@ -6,18 +6,10 @@ const User = sequelize.define ('user', {
     login: {type: DataTypes.STRING, unique: true,},
     password: {type: DataTypes.STRING},
     name: {type: DataTypes.STRING, allowNull: false},
+    university: {type: DataTypes.STRING, allowNull: false},
+    city: {type: DataTypes.STRING, allowNull: false},
     img: {type: DataTypes.STRING, allowNull: false},
     age: {type: DataTypes.INTEGER, allowNull: false},
-})
-
-const City = sequelize.define('city', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    name: {type: DataTypes.STRING, unique: true, allowNull: false},
-})
-
-const University = sequelize.define('university', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    name: {type: DataTypes.STRING, unique: true, allowNull: false},
 })
 
 const Post = sequelize.define('post', {
@@ -46,12 +38,6 @@ const Messages = sequelize.define('messages', {
     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
     text: {type: DataTypes.STRING, allowNull: false},
 })
-
-City.hasMany(User)
-User.belongsTo(City)
-
-University.hasMany(User)
-User.belongsTo(University)
 
 User.hasMany(Post)
 Post.belongsTo(User)
@@ -88,8 +74,6 @@ Messages.belongsTo(Dialogs)
 
 module.exports = {
     User,
-    City,
-    University,
     Post,
     Likes,
     Friends,
