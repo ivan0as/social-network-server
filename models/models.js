@@ -3,13 +3,13 @@ const {DataTypes} = require('sequelize')
 
 const User = sequelize.define ('user', {
     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    login: {type: DataTypes.STRING, unique: true,},
+    login: {type: DataTypes.STRING, unique: true},
     password: {type: DataTypes.STRING},
     name: {type: DataTypes.STRING, allowNull: false},
-    university: {type: DataTypes.STRING, allowNull: false},
-    city: {type: DataTypes.STRING, allowNull: false},
+    university: {type: DataTypes.STRING},
+    city: {type: DataTypes.STRING},
     img: {type: DataTypes.STRING, allowNull: false},
-    age: {type: DataTypes.INTEGER, allowNull: false},
+    age: {type: DataTypes.INTEGER},
 })
 
 const Post = sequelize.define('post', {
@@ -37,6 +37,7 @@ const Dialogs = sequelize.define('dialogs', {
 const Messages = sequelize.define('messages', {
     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
     text: {type: DataTypes.STRING, allowNull: false},
+    img: {type: DataTypes.STRING},
 })
 
 User.hasMany(Post)
@@ -65,9 +66,6 @@ Dialogs.belongsTo(User, {as: 'user'})
 
 User.hasMany(Dialogs)
 Dialogs.belongsTo(User, {as: 'user2'})
-
-User.hasMany(Messages)
-Messages.belongsTo(User)
 
 Dialogs.hasMany(Messages)
 Messages.belongsTo(Dialogs)
