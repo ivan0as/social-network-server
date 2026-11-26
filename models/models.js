@@ -36,7 +36,7 @@ const Dialogs = sequelize.define('dialogs', {
 
 const Messages = sequelize.define('messages', {
     id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    text: {type: DataTypes.STRING, allowNull: false},
+    text: {type: DataTypes.STRING},
     img: {type: DataTypes.STRING},
 })
 
