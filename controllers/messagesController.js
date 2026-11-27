@@ -9,6 +9,7 @@ class MessagesController {
     async getAll(req, res, next) {
         try {
             const userId = giveUserId(req)
+            const { id } = req.params
             
             const messages = await Messages.findAll({
                 include: [
@@ -23,10 +24,11 @@ class MessagesController {
                 ],
                 where: {
                     [Op.or]: [
-                      { userId },
-                      { user2Id: userId }
+                        { userId, user2Id: id },
+                        { userId: id, user2Id: userId }
                     ]
-                }
+                },
+                order: [['createdAt', 'ASC']]
             })
 
             const response = status(messages)

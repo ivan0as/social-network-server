@@ -10,6 +10,10 @@ const User = sequelize.define ('user', {
     city: {type: DataTypes.STRING},
     img: {type: DataTypes.STRING, allowNull: false},
     age: {type: DataTypes.INTEGER},
+}, {
+    defaultScope: {
+        attributes: { exclude: ['login', 'password'] }
+    }
 })
 
 const Post = sequelize.define('post', {
@@ -69,6 +73,12 @@ Dialogs.belongsTo(User, {as: 'user2'})
 
 Dialogs.hasMany(Messages)
 Messages.belongsTo(Dialogs)
+
+User.hasMany(Messages)
+Messages.belongsTo(User, {as: 'user'})
+
+User.hasMany(Messages)
+Messages.belongsTo(User, {as: 'user2'})
 
 module.exports = {
     User,
