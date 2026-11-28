@@ -1,4 +1,4 @@
-const { Dialogs, User } = require('../models/models')
+const { Dialogs, User, Messages } = require('../models/models')
 const ApiError = require('../error/ApiError')
 const giveUserId = require('../middleware/giveUserIdMiddleware')
 const { Op } = require("sequelize")
@@ -20,6 +20,13 @@ class DialogsController {
                         model: User,
                         as: 'user2'
                     },
+                    {
+                        model: Messages,
+                        as: 'messages',
+                        limit: 1,
+                        separate: true,
+                        order: [['createdAt', 'DESC']]
+                    }
                 ],
                 where: {
                     [Op.or]: [
