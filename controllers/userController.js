@@ -29,7 +29,7 @@ class UserController {
             const {login, password, name, age, city, university} = req.body
             const {img} = req.files
 
-            const candidate = await User.findOne({where: {login}})
+            const candidate = await User.unscoped().findOne({where: {login}})
             if (candidate) {
                 return next(ApiError.badRequest('Пользователь с таким логином уже существует'))
             }
@@ -38,7 +38,7 @@ class UserController {
             img.mv(path.resolve(__dirname, '..', 'static', fileName))
             
             const hashPassword = await bcrypt.hash(password, 5)
-            const user = await User.create({ login, password: hashPassword, name, age, city, university, img: fileName })
+            const user = await User.unscoped().create({ login, password: hashPassword, name, age, city, university, img: fileName })
             const token = generateJwt(user.id, user.login, user.name, user.name, user.age, user.city, user.university, user.img)
             const userData = tokenUser(token, user)
             const response = status(userData)
@@ -52,7 +52,7 @@ class UserController {
     async login(req, res, next) {
         try {
             const {login, password} = req.body
-            const user = await User.findOne({where: {login}})
+            const user = await User.unscoped().findOne({where: {login}})
             if (!user) {
                 return next(ApiError.internal('Пользователь не найден'))
             }
