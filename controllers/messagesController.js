@@ -28,7 +28,7 @@ class MessagesController {
                         { userId: id, user2Id: userId }
                     ]
                 },
-                order: [['createdAt', 'ASC']]
+                order: [['createdAt', 'DESC']]
             })
 
             const response = status(messages)
