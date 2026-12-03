@@ -174,4 +174,10 @@ describe('tests', () => {
             }
         });
     });
+
+    const sequelize = require('../db');
+
+    afterAll(async () => {
+        await sequelize.close();
+    });
 });
