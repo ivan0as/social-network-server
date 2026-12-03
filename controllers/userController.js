@@ -16,9 +16,14 @@ const generateJwt = (id, login, name, age, city, university, img) => {
 }
 
 const tokenUser = (token, user) => {
+    const userData = user.toJSON()
+
+    delete userData.password
+    delete userData.login
+
     return response = {
-        token: token,
-        user: user
+        token,
+        user: userData
     }
 }
 
