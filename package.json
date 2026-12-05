@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "build": "nodemon index.js",
     "test": "jest",
     "test:ci": "jest --ci --coverage"
