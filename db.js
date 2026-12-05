@@ -1,15 +1,30 @@
+require('dotenv').config();
+
 const {Sequelize} = require('sequelize')
 
-// module.exports = new Sequelize('postgresql://postgres:CpJ2xxUW9RW6TBq7L2ne@containers-us-west-180.railway.app:6132/railway')
+const sequelize = new Sequelize(process.env.DATABASE_URL, {
+    dialect: 'postgres',
+    dialectOptions: {
+        ssl: {
+            require: true,
+            rejectUnauthorized: false
+        }
+    },
+    logging: false
+});
 
-module.exports = new Sequelize(
-    process.env.DB_NAME,
-    process.env.DB_USER,
-    process.env.DB_PASSWORD,
-    {
-        dialect: 'postgres',
-        host: process.env.DB_HOST,
-        port: process.env.DB_PORT,
-    }
-)
+module.exports = sequelize;
+
+// module.exports = new Sequelize('')
+
+// module.exports = new Sequelize(
+//     process.env.DB_NAME,
+//     process.env.DB_USER,
+//     process.env.DB_PASSWORD,
+//     {
+//         dialect: 'postgres',
+//         host: process.env.DB_HOST,
+//         port: process.env.DB_PORT,
+//     }
+// )
 
