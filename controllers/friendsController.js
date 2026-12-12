@@ -56,6 +56,10 @@ class FriendsController {
                 where: {id}
             })
 
+            if (!friend) {
+                return next(ApiError.badRequest('Friendship not found'));
+            }
+
             if (!((userId === friend.user.id) || (userId === friend.user2.id))) {
                 return next(ApiError.badRequest('Не правильный запрос'))
             }

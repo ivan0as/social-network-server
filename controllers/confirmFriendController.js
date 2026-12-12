@@ -104,19 +104,23 @@ class ConfirmFriendController {
                 return next(ApiError.badRequest('Не имеете доступа'))
             }
 
-            if (!userId === application.user2Id) {
+            if (userId !== application.user2Id) {
                 return next(ApiError.badRequest('Не имеете доступа'))
             }
 
             const friend1 = await Friends.findOne({where: {
-                userId,
+                userId: application.userId,
                 user2Id: application.user2Id
             }})
 
             const friend2 = await Friends.findOne({where: {
                 userId: application.user2Id,
-                user2Id: userId
+                user2Id: application.userId
             }})
+
+            if (!application) {
+                return next(ApiError.badRequest('Заявка не найдена'))
+            }
 
             if (friend1 || friend2) {
                 return next(ApiError.badRequest('Вы уже друзья'))
@@ -173,6 +177,10 @@ class ConfirmFriendController {
                 ],
                 where: {id}
             })
+
+            if (!confirmFriend) {
+                return next(ApiError.badRequest('Заявка не найдена'))
+            }
 
             if (!(userId === confirmFriend.user2.id)) {
                 return next(ApiError.badRequest('Не правильный запрос'))

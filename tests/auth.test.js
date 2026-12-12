@@ -1,7 +1,7 @@
 const request = require('supertest');
 const app = require('../app');
 
-describe('tests', () => {
+describe('tests of authentication', () => {
 
     test('register new user', async () => {
         const testUser = {
