@@ -38,12 +38,8 @@ jobs:
     env:
       NODE_ENV: test
       CI: true
-      DB_HOST: localhost
-      DB_PORT: 5432
-      DB_NAME: social_network_test
-      DB_USER: postgres
-      DB_PASSWORD: postgres
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/social_network_test
+      DB_SSL: true
 
     steps:
       - name: Checkout repository
