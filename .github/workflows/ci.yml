@@ -40,6 +40,7 @@ jobs:
       CI: true
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/social_network_test
       DB_SSL: false
+      SECRET_KEY: test_secret_key_for_ci
 
     steps:
       - name: Checkout repository
