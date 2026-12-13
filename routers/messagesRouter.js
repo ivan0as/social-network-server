@@ -1,9 +1,9 @@
 const Router = require('express')
 const router = new Router()
 const messagesController = require('../controllers/messagesController')
-const AuthMiddleware = require('../middleware/authMiddleware')
+const authMiddleware = require('../middleware/authMiddleware')
 
-router.get('/:id', AuthMiddleware, messagesController.getAll)
-router.post('/:id', AuthMiddleware, messagesController.create)
+router.get('/:id', authMiddleware, messagesController.getAll)
+router.post('/:id', authMiddleware, messagesController.create)
 
 module.exports = router

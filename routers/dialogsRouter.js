@@ -1,8 +1,8 @@
 const Router = require('express')
 const router = new Router()
 const dialogsController = require('../controllers/dialogsController')
-const AuthMiddleware = require('../middleware/authMiddleware')
+const authMiddleware = require('../middleware/authMiddleware')
 
-router.get('/', AuthMiddleware, dialogsController.getAll)
+router.get('/', authMiddleware, dialogsController.getAll)
 
 module.exports = router
