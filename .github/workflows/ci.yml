@@ -43,6 +43,7 @@ jobs:
       DB_NAME: social_network_test
       DB_USER: postgres
       DB_PASSWORD: postgres
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
     steps:
       - name: Checkout repository
