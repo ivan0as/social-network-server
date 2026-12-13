@@ -39,7 +39,7 @@ jobs:
       NODE_ENV: test
       CI: true
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/social_network_test
-      DB_SSL: true
+      DB_SSL: false
 
     steps:
       - name: Checkout repository
