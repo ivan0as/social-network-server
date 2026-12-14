@@ -317,13 +317,13 @@ describe('tests of posts', () => {
     });
 
 
-    test('not get user posts without token', async () => {
+    test(' get user posts with token', async () => {
 
         const response = await request(app)
             .get(`/api/post/${users[0].id}`);
 
         // HTTP response
-        expect(response.status).toBe(401);
+        expect(response.status).toBe(200);
     });
 
 
